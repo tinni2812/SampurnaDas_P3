@@ -74,7 +74,23 @@ Engine only (500 rules, 30-line carts, one core, no HTTP/DB), `python harness/be
 | realistic (1,000 SKUs / 40 categories) | 7.8 ms | 14.7 ms | 19.7 ms | 54/500 carts hit the search budget (flagged approximate) |
 | dense, adversarial (150 SKUs / 12 categories) | 19.3 ms | 32.4 ms | 37.7 ms | every cart hits the budget; still ≥ greedy |
 
-Full-stack harness output (paste yours here after running it): `<harness output>`
+**Full-stack harness results (20 seconds, 200 rps)**
+
+- Requests: 4,000
+- Errors: 0
+- Replicas: app1 = 2,001, app2 = 1,999
+- P50: 21.2 ms
+- P95: 59.4 ms
+- P99: 100.9 ms
+- Maximum: 200.2 ms
+- Versions seen: 11 = 2,025, 12 = 1,975
+- Approximate searches: 217/4,000
+- Replay: 200/200 matching
+- Redemption: 1 winner, 199 losers
+
+Result: ALL INVARIANTS HELD.
+
+Performance target: MISSED (P95 target below 50 ms).
 
 ## Known limits
 - Search is exact only when the component fits the work budget (400 rule applications) and ≤16 branching rules; otherwise it returns the best found (never worse than greedy) and says so in `trace.search`.
